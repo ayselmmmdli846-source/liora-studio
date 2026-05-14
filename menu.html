@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liora - Menu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+
+    <h1 class="logo">Liora</h1>
+
+    <nav>
+        <a href="index.html" id="home">Home</a>
+        <a href="menu.html" id="menu">Menu</a>
+        <a href="about.html" id="about">About</a>
+        <a href="contact.html" id="contact">Contact</a>
+    </nav>
+
+</header>
+
+<h2 class="title" id="menuTitle">Our Menu</h2>
+
+
+<div class="tabs">
+
+    <button id="btn1" onclick="showMenu('breakfast')">
+        Breakfast
+    </button>
+
+    <button id="btn2" onclick="showMenu('lunch')">
+        Lunch
+    </button>
+
+    <button id="btn3" onclick="showMenu('dinner')">
+        Dinner
+    </button>
+
+    <button id="btn4" onclick="showMenu('snacks')">
+        Snacks
+    </button>
+
+    <button id="btn5" onclick="showMenu('drinks')">
+        Drinks
+    </button>
+
+    <button id="btn6" onclick="showMenu('desserts')">
+        Desserts
+    </button>
+
+</div>
+
+
+<div id="breakfast" class="menu-box">
+
+    <div class="food-card">
+        <img src="omlet.jpeg">
+        <h3 id="food1">Omlet</h3>
+        <p class="price">3.50 AZN</p>
+    </div>
+    <div class="food-card">
+    <img src="tost.jpeg">
+    <h3>Toast</h3>
+    <p class="price">4.50 AZN</p>
+</div>
+
+   
+
+</div>
+
+
+<div id="lunch" class="menu-box">
+
+ <div class="food-card">
+    <img src="rice.jpeg">
+    <h3>Chicken Rice</h3>
+    <p class="price">7.00 AZN</p>
+</div>
+
+</div>
+
+<div id="dinner" class="menu-box">
+
+    <div class="food-card">
+    <img src="et.jpeg">
+    <h3>Steak</h3>
+    <p class="price">12.00 AZN</p>
+</div>
+
+</div>
+
+
+<div id="snacks" class="menu-box">
+
+   <div class="food-card">
+    <img src="fri.jpeg">
+    <h3>Fries</h3>
+    <p class="price">3.00 AZN</p>
+</div>
+
+</div>
+
+
+<div id="drinks" class="menu-box">
+<div class="food-card">
+    <img src="cofe.jpeg">
+    <h3>Coffee</h3>
+    <p class="price">2.50 AZN</p>
+</div>
+
+</div>
+
+
+<div id="desserts" class="menu-box">
+
+   <div class="food-card">
+    <img src="cake.jpeg">
+    <h3>Cake</h3>
+    <p class="price">4.50 AZN</p>
+</div>
+
+</div>
+
+<script>
+
+
+function showMenu(id){
+
+    let menus = document.querySelectorAll(".menu-box");
+
+    menus.forEach(menu => {
+        menu.style.display = "none";
+    });
+
+    document.getElementById(id).style.display = "block";
+}
+
+
+
+const texts = {
+
+    az: {
+
+        home: "Ana səhifə",
+        menu: "Menyu",
+        about: "Haqqımızda",
+        contact: "Əlaqə",
+
+        title: "Menyumuz",
+
+        btn1: "Səhər Yeməkləri",
+        btn2: "Günorta Yeməkləri",
+        btn3: "Axşam Yeməkləri",
+        btn4: "Qəlyanaltılar",
+        btn5: "İçkilər",
+        btn6: "Şirniyyatlar",
+
+        food1: "Omlet",
+        food2: "Tost",
+        food3: "Toyuqlu Plov",
+        food4: "Steyk",
+        food5: "Kartof Fri",
+        food6: "Qəhvə",
+        food7: "Tort"
+    },
+
+    en: {
+
+        home: "Home",
+        menu: "Menu",
+        about: "About",
+        contact: "Contact",
+
+        title: "Our Menu",
+
+        btn1: "Breakfast",
+        btn2: "Lunch",
+        btn3: "Dinner",
+        btn4: "Snacks",
+        btn5: "Drinks",
+        btn6: "Desserts",
+
+        food1: "Omelette",
+        food2: "Toast",
+        food3: "Chicken Rice",
+        food4: "Steak",
+        food5: "French Fries",
+        food6: "Coffee",
+        food7: "Cake"
+    },
+
+    ru: {
+
+        home: "Главная",
+        menu: "Меню",
+        about: "О нас",
+        contact: "Контакты",
+
+        title: "Наше меню",
+
+        btn1: "Завтраки",
+        btn2: "Обед",
+        btn3: "Ужин",
+        btn4: "Закуски",
+        btn5: "Напитки",
+        btn6: "Десерты",
+
+        food1: "Омлет",
+        food2: "Тост",
+        food3: "Курица с рисом",
+        food4: "Стейк",
+        food5: "Картофель фри",
+        food6: "Кофе",
+        food7: "Торт"
+    }
+
+};
+
+window.onload = function(){
+
+    let lang = localStorage.getItem("lang") || "en";
+
+    document.getElementById("home").innerText = texts[lang].home;
+    document.getElementById("menu").innerText = texts[lang].menu;
+    document.getElementById("about").innerText = texts[lang].about;
+    document.getElementById("contact").innerText = texts[lang].contact;
+
+    document.getElementById("menuTitle").innerText = texts[lang].title;
+
+    document.getElementById("btn1").innerText = texts[lang].btn1;
+    document.getElementById("btn2").innerText = texts[lang].btn2;
+    document.getElementById("btn3").innerText = texts[lang].btn3;
+    document.getElementById("btn4").innerText = texts[lang].btn4;
+    document.getElementById("btn5").innerText = texts[lang].btn5;
+    document.getElementById("btn6").innerText = texts[lang].btn6;
+
+    document.getElementById("food1").innerText = texts[lang].food1;
+    document.getElementById("food2").innerText = texts[lang].food2;
+    document.getElementById("food3").innerText = texts[lang].food3;
+    document.getElementById("food4").innerText = texts[lang].food4;
+    document.getElementById("food5").innerText = texts[lang].food5;
+    document.getElementById("food6").innerText = texts[lang].food6;
+    document.getElementById("food7").innerText = texts[lang].food7;
+}
+
+</script>
+
+</body>
+</html>

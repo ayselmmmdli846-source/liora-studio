@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liora - Contact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+
+    <h1 class="logo">Liora</h1>
+
+    <nav>
+        <a href="index.html" id="home">Home</a>
+        <a href="menu.html" id="menu">Menu</a>
+        <a href="about.html" id="about">About</a>
+        <a href="contact.html" id="contact">Contact</a>
+    </nav>
+
+</header>
+
+<!-- CONTACT SECTION -->
+
+<section class="contact-section">
+
+    <h2 id="contactTitle">Contact Us</h2>
+
+    <p id="contactText">
+        Write to us and we will respond as soon as possible.
+    </p>
+
+    <form class="contact-form">
+
+        <input type="text" id="name" placeholder="Your Name" required>
+
+        <input type="email" id="email" placeholder="Your Email" required>
+
+        <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+
+        <button type="submit" id="sendBtn">Send Message</button>
+
+    </form>
+
+</section>
+
+<script>
+
+const texts = {
+
+    az: {
+        home: "Ana səhifə",
+        menu: "Menyu",
+        about: "Haqqımızda",
+        contact: "Əlaqə",
+
+        contactTitle: "Bizimlə Əlaqə",
+        contactText: "Bizə yazın, tez bir zamanda cavab verəcəyik.",
+        name: "Adınız",
+        email: "Email",
+        message: "Mesaj",
+        send: "Göndər"
+    },
+
+    en: {
+        home: "Home",
+        menu: "Menu",
+        about: "About",
+        contact: "Contact",
+
+        contactTitle: "Contact Us",
+        contactText: "Write to us and we will respond quickly.",
+        name: "Your Name",
+        email: "Your Email",
+        message: "Your Message",
+        send: "Send Message"
+    },
+
+    ru: {
+        home: "Главная",
+        menu: "Меню",
+        about: "О нас",
+        contact: "Контакты",
+
+        contactTitle: "Связаться с нами",
+        contactText: "Напишите нам, мы ответим быстро.",
+        name: "Ваше имя",
+        email: "Email",
+        message: "Сообщение",
+        send: "Отправить"
+    }
+
+};
+
+window.onload = function(){
+
+    let lang = localStorage.getItem("lang") || "en";
+
+    document.getElementById("home").innerText = texts[lang].home;
+    document.getElementById("menu").innerText = texts[lang].menu;
+    document.getElementById("about").innerText = texts[lang].about;
+    document.getElementById("contact").innerText = texts[lang].contact;
+
+    document.getElementById("contactTitle").innerText = texts[lang].contactTitle;
+    document.getElementById("contactText").innerText = texts[lang].contactText;
+
+    document.getElementById("name").placeholder = texts[lang].name;
+    document.getElementById("email").placeholder = texts[lang].email;
+    document.getElementById("message").placeholder = texts[lang].message;
+    document.getElementById("sendBtn").innerText = texts[lang].send;
+}
+
+</script>
+
+</body>
+</html>

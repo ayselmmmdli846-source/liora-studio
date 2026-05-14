@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+
+    <h1 class="logo">Liora</h1>
+
+    <nav>
+        <a href="index.html" id="home">Home</a>
+        <a href="menu.html" id="menu">Menu</a>
+        <a href="about.html" id="about">About</a>
+        <a href="contact.html" id="contact">Contact</a>
+    </nav>
+
+    <!-- LANGUAGE -->
+    <div class="lang">
+        <button onclick="toggleLang()" class="lang-btn">🌐</button>
+
+        <div id="langBox" class="lang-box">
+            <div onclick="setLang('az')">AZ</div>
+            <div onclick="setLang('en')">EN</div>
+            <div onclick="setLang('ru')">RU</div>
+        </div>
+    </div>
+
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <h2 id="heroTitle">Welcome to Liora</h2>
+    <p id="heroText">Modern restaurant experience</p>
+</section>
+
+<!-- SMALL INFO SECTION -->
+<section class="info">
+    <p id="infoText">
+        Experience luxury dining with modern taste and elegant design.
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 Liora</p>
+</footer>
+
+<script>
+function toggleLang(){
+    let box = document.getElementById("langBox");
+
+    if(box.style.display === "block"){
+        box.style.display = "none";
+    } else {
+        box.style.display = "block";
+    }
+}
+
+function setLang(lang){
+
+    const data = {
+        az: {
+            home: "Ana səhifə",
+            menu: "Menyu",
+            about: "Haqqımızda",
+            contact: "Əlaqə",
+            heroTitle: "Liora-ya xoş gəlmisiniz",
+            heroText: "Modern restoran təcrübəsi",
+            infoText: "Müasir dad və premium dizayn ilə unikal restoran təcrübəsi."
+        },
+        en: {
+            home: "Home",
+            menu: "Menu",
+            about: "About",
+            contact: "Contact",
+            heroTitle: "Welcome to Liora",
+            heroText: "Modern restaurant experience",
+            infoText: "A unique dining experience with modern taste and elegant design."
+        },
+        ru: {
+            home: "Главная",
+            menu: "Меню",
+            about: "О нас",
+            contact: "Контакты",
+            heroTitle: "Добро пожаловать в Liora",
+            heroText: "Современный ресторанный опыт",
+            infoText: "Уникальный ресторан с современным вкусом и элегантным дизайном."
+        }
+    };
+
+    document.getElementById("home").innerText = data[lang].home;
+    document.getElementById("menu").innerText = data[lang].menu;
+    document.getElementById("about").innerText = data[lang].about;
+    document.getElementById("contact").innerText = data[lang].contact;
+
+    document.getElementById("heroTitle").innerText = data[lang].heroTitle;
+    document.getElementById("heroText").innerText = data[lang].heroText;
+    document.getElementById("infoText").innerText = data[lang].infoText;
+
+    localStorage.setItem("lang", lang);
+
+    // dropdown bağla
+    document.getElementById("langBox").style.display = "none";
+}
+
+window.onload = function(){
+    let lang = localStorage.getItem("lang") || "en";
+    setLang(lang);
+}
+</script>
+
+</body>
+</html>

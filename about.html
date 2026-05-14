@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liora - About</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+
+    <h1 class="logo">Liora</h1>
+
+    <nav>
+        <a href="index.html" id="home">Home</a>
+        <a href="menu.html" id="menu">Menu</a>
+        <a href="about.html" id="about">About</a>
+        <a href="contact.html" id="contact">Contact</a>
+      
+    </nav>
+
+</header>
+
+<!-- ABOUT SECTION -->
+
+<section class="about-section">
+
+    <h2 id="aboutTitle">About Us</h2>
+
+    <div class="about-content">
+
+        <p id="aboutText">
+            Liora is not just a restaurant,
+            it is a taste experience.
+            <br><br>
+
+            We combine modern cuisine,
+            premium quality and elegant atmosphere
+            to create unforgettable moments
+            for every guest.
+            <br><br>
+
+            Every dish is prepared with fresh ingredients
+            and carefully served by our professional chefs.
+            <br><br>
+
+            Our goal is not simply to serve food —
+            but to create an experience people enjoy
+            and remember.
+            <br><br>
+
+            You are not just a customer for us,
+            you are a part of the Liora experience.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>Liora</h3>
+
+    <p id="footerText">
+        Premium taste & modern experience
+    </p>
+
+    <div class="footer-info">
+
+        <p>
+            📞 +994 50 123 45 67
+        </p>
+
+        <p>
+            📧 liora@gmail.com
+        </p>
+
+        <p>
+            📍 Baku, Azerbaijan
+        </p>
+
+        <p>
+            📸 Instagram: @liora.restaurant
+        </p>
+
+    </div>
+
+    <p class="copyright" id="copyright">
+        © 2026 Liora. All Rights Reserved.
+    </p>
+
+</footer>
+
+<script>
+
+const texts = {
+
+    az: {
+
+        home: "Ana səhifə",
+        menu: "Menyu",
+        about: "Haqqımızda",
+        contact: "Əlaqə",
+        
+
+        aboutTitle: "Haqqımızda",
+
+        aboutText:
+        "Liora — yalnız bir restoran deyil, bu bir dad təcrübəsidir. Biz müasir mətbəx üslubunu, premium keyfiyyəti və elegant atmosferi birləşdirərək hər qonağa unudulmaz anlar yaşadırıq. Hər yeməyimiz təzə məhsullardan hazırlanır və peşəkar aşpazlarımız tərəfindən diqqətlə təqdim olunur. Məqsədimiz sadəcə yemək təqdim etmək deyil — insanların zövq alacağı bir təcrübə yaratmaqdır. Siz bizim üçün sadəcə müştəri deyilsiniz, siz Liora təcrübəsinin bir hissəsisiniz.",
+
+        footerText:
+        "Premium dad və modern təcrübə",
+
+        copyright:
+        "© 2026 Liora. Bütün hüquqlar qorunur."
+    },
+
+    en: {
+
+        home: "Home",
+        menu: "Menu",
+        about: "About",
+        contact: "Contact",
+        
+        aboutTitle: "About Us",
+
+        aboutText:
+        "Liora is not just a restaurant, it is a taste experience. We combine modern cuisine, premium quality and elegant atmosphere to create unforgettable moments for every guest. Every dish is prepared with fresh ingredients and carefully served by our professional chefs. Our goal is not simply to serve food — but to create an experience people enjoy and remember. You are not just a customer for us, you are a part of the Liora experience.",
+
+        footerText:
+        "Premium taste & modern experience",
+
+        copyright:
+        "© 2026 Liora. All Rights Reserved."
+    },
+
+    ru: {
+
+        home: "Главная",
+        menu: "Меню",
+        about: "О нас",
+        contact: "Контакты",
+      
+
+        aboutTitle: "О нас",
+
+        aboutText:
+        "Liora — это не просто ресторан, а настоящее гастрономическое впечатление. Мы объединяем современную кухню, премиальное качество и элегантную атмосферу, чтобы создавать незабываемые моменты для каждого гостя. Каждое блюдо готовится из свежих продуктов и подается нашими профессиональными поварами с особым вниманием. Наша цель — не просто подать еду, а создать атмосферу, которую люди будут помнить. Для нас вы не просто клиент, вы часть опыта Liora.",
+
+        footerText:
+        "Премиальный вкус и современный опыт",
+
+        copyright:
+        "© 2026 Liora. Все права защищены."
+    }
+
+};
+
+window.onload = function(){
+
+    let lang = localStorage.getItem("lang") || "en";
+
+    document.getElementById("home").innerText =
+    texts[lang].home;
+
+    document.getElementById("menu").innerText =
+    texts[lang].menu;
+
+    document.getElementById("about").innerText =
+    texts[lang].about;
+
+    document.getElementById("contact").innerText =
+    texts[lang].contact;
+
+    
+
+    document.getElementById("aboutTitle").innerText =
+    texts[lang].aboutTitle;
+
+    document.getElementById("aboutText").innerText =
+    texts[lang].aboutText;
+
+    document.getElementById("footerText").innerText =
+    texts[lang].footerText;
+
+    document.getElementById("copyright").innerText =
+    texts[lang].copyright;
+}
+
+</script>
+
+</body>
+</html>
